@@ -1,0 +1,1202 @@
+/* Import Font Inter & Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --primary: white;
+    --primary-light: #fce4ec;
+    --accent: #d4af37;
+    --dark: brown;
+    --gray: black;
+    --shopee: #010101;
+    --bg-body: #E0E1DD;
+    --card-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #fff0f6; /* Pink pastel sangat muda */
+    font-family: 'Poppins', sans-serif;
+}
+/* --- TARUH DI PALING ATAS STYLE.CSS --- */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #fff0f6;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ff85a2;
+    border-radius: 10px;
+    border: 3px solid #fff0f6;
+}
+
+/* Header Modern */
+header {
+    /* Trik Overlay: Gradasi Hitam Transparan di atas GIF */
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('skincare-bg.gif');
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    padding: 80px 20px;
+    text-align: center;
+    color: white; /* Pastikan teks tetap putih agar kontras */
+}
+.brand-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+header {
+    /* Hapus baris background-color atau linear-gradient yang lama */
+    
+    /* Ganti dengan ini */
+    background-image: url('data:image/jpeg;base64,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'); /* Ganti dengan nama file GIF kamu */
+    background-size: cover;      /* GIF akan memenuhi seluruh area header */
+    background-position: center;  /* GIF akan rata tengah */
+    background-repeat: no-repeat; /* GIF tidak akan mengulang (patah-patah) */
+    
+    /* Kasih sedikit bayangan di bawah header biar rapi */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+
+    /* Pengaturan teks yang sudah ada (padding, color, dll) biarkan saja */
+    padding: 80px 20px;
+    text-align: center;
+}
+header h1 {
+    font-family: 'Satisfy', cursive; /* Ini yang bikin teksnya jadi gaya Barbie */
+    font-size: 4rem;                /* Ukurannya agak diperbesar karena font ini ramping */
+    color: #ffffff;                 /* Tetap putih agar cantik di background pink */
+    text-transform: none;           /* Hapus huruf besar semua (Barbie lebih cantik huruf kecil-besar) */
+    text-shadow: 3px 3px 0px #e0218a, 6px 6px 10px rgba(0,0,0,0.2); /* Bayangan pink khas Barbie */
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+header h1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px; /* Jarak antara logo dan tulisan */
+}
+
+/* Kalau pakai gambar logo, atur ukurannya di sini */
+.logo-img {
+    height: 1px; /* Atur tinggi logo sesuai selera */
+    width: auto;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+}
+
+/* Kalau pakai emoji, bisa dikasih animasi muter dikit */
+header h1 span {
+    display: inline-block;
+    animation: rotate 3s infinite linear;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+/* Navigasi Tab */
+.nav-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+    padding: 10px 0;
+    background-color: #E0E1DD; /* Titik koma ini penting! */
+}
+/* --- CARI DAN GANTI KODE INI --- */
+#cowok h2, #cewek h2 {
+    color: #e0218a;                  /* Warna Pink Tua Barbie */
+    font-family: 'Satisfy', cursive; /* Font melengkung cantik */
+    font-size: 2.8rem;               /* Ukurannya dibikin agak besar */
+    text-align: center;
+    margin-top: 40px;
+    text-shadow: 2px 2px 0px rgba(255, 133, 162, 0.3);
+}
+
+#cowok h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 25%;
+    width: 50%;
+    height: 3px;
+    background-color: #1B263B; /* Garis bawah di tengah judul */
+    border-radius: 2px;
+}
+
+.btn-tab {
+    background-color: #ffc2d1; /* Pink muda */
+    color: #e0218a;            /* Tulisan pink tua */
+    border: none;
+    padding: 12px 25px;
+    font-weight: bold;
+    border-radius: 30px;
+}
+.btn-tab:hover {
+
+
+
+    transform: translateY(-7px);
+
+
+
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+
+}
+
+.btn-tab.active {
+    background-color: #e0218a !important; /* Pink gonjreng saat aktif */
+    color: white !important;
+}
+
+/* Container */
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 0 20px 60px 20px;
+}
+
+/* Section Title */
+h2 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+}
+
+/* Category Styling */
+.category-box {
+    margin-bottom: 50px;
+}
+
+.category-title {
+    color: var(--dark);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.4em;
+    font-weight: 700;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+}
+
+.category-title::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: var(--primary-light);
+    margin-left: 20px;
+}
+
+/* Product Grid Modern */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Product Card - Professional Look */
+.product-card {
+    border: 2px solid #ff85a2; /* Garis pinggir pink Barbie */
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 10px 20px rgba(255, 133, 162, 0.2); /* Bayangan warna pink */
+}
+
+.product-card:hover {
+    border-color: #e0218a; /* Pink lebih gelap saat disentuh */
+    transform: scale(1.02);
+}
+/* Ini untuk maksa logonya mengecil */
+h1 img {
+    height: 60px !important; /* !important gunanya buat maksa ukuran ini */
+    width: auto !important;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 15px;
+}
+
+/* Biar tulisan dan logo sejajar rapi di tengah */
+header h1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap; /* Biar kalau di HP gak berantakan */
+}
+
+/* Efek saat mouse di atas produk */
+.product-card:hover {
+    transform: translateY(-10px); /* Kartu sedikit naik ke atas */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1); /* Bayangan jadi lebih tegas */
+    border-color: var(--primary-light);
+}
+
+.product-card {
+    background: white;
+    border: 2px solid #ff85a2;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    
+    display: flex;
+    flex-direction: column;
+    /* Ganti space-between jadi flex-start biar semua ngumpul di atas dulu */
+    justify-content: flex-start; 
+    align-items: center;
+    
+    /* Biar tingginya tetap seragam tapi gak kepanjangan */
+    height: 380px !important; 
+    box-sizing: border-box;
+}
+
+.product-card img {
+    /* Perbesar ukuran di sini */
+    height: 200px !important; 
+    width: auto;
+    
+    /* Biar gambar gak gepeng dan tetep tajam */
+    object-fit: contain; 
+    
+    /* Kasih jarak ke teks di bawahnya */
+    margin-bottom: 20px;
+    
+    /* Biar gambarnya agak menonjol */
+    transition: 0.3s;
+}
+
+/* Bonus: Efek pas kursor di atas gambar biar makin keren */
+.product-card:hover img {
+    transform: scale(1.1); /* Gambar sedikit membesar pas disentuh */
+}
+
+/* Teks judul dan deskripsi biar rapet */
+.product-card p {
+    margin: 5px 0 !important; /* Kecilin margin atas bawah teks */
+    line-height: 1.4;
+}
+
+/* Tombol Shopee dikasih margin top biar ada jarak dikit tapi gak kejauhan */
+.shopee-btn {
+    margin-top: 15px !important; /* Atur angka ini (10px - 20px) sesukamu */
+    text-decoration: none;
+    background-color: #800000;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 10px;
+}
+.shopee-btn:hover {
+    background: linear-gradient(45deg, #800000, #A52A2A); /* Balik gradasi saat hover */
+    transform: scale(1.05); /* Sedikit membesar */
+}
+/* Footer */
+footer {
+    border-top: 1px solid var(--primary-light);
+    padding: 50px 0;
+    text-align: center;
+    color: var(--gray);
+    font-size: 0.9rem;
+}
+
+/* Animasi Show Content */
+.content-section {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.content-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+/* --- Khusus Tampilan HP agar bisa Geser ke Kanan --- */
+@media (max-width: 768px) {
+    .product-grid {
+        display: flex !important;      /* Ubah grid jadi baris memanjang */
+        overflow-x: auto;             /* Aktifkan scroll ke kanan */
+        scroll-snap-type: x mandatory; /* Biar pas geser otomatis 'nempel' di tengah */
+        gap: 15px;                    /* Jarak antar kartu */
+        padding: 20px 0;
+        scrollbar-width: none;        /* Sembunyikan scrollbar di Firefox */
+    }
+
+    .product-grid::-webkit-scrollbar {
+        display: none;                /* Sembunyikan scrollbar di Chrome/Safari biar rapi */
+    }
+
+    .product-card {
+        flex: 0 0 75%;                /* Lebar kartu 75% dari layar HP */
+        scroll-snap-align: center;     /* Biar kartu otomatis berhenti di tengah layar */
+    }
+}
+footer {
+    background-color: #1B263B; /* Warna biru gelap yang sama dengan header */
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 50px;
+    border-top: 4px solid #800000; /* Garis merah maroon tipis di atas footer */
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+footer p {
+    margin: 5px 0;
+    opacity: 0.8;
+}
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* PAKSA HAPUS GARIS APAPUN DI DALAM CARD */
+.product-card, .product-card * {
+    text-decoration: none !important;
+    border-bottom: none !important;
+    border-top: none !important;
+}
+
+/* FIX UKURAN CARD BIAR GAK KEPANJANGAN */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    align-items: stretch; /* Biar tingginya sama rata */
+}
+
+.product-card {
+    height: 380px !important; /* Kunci tinggi di sini, jangan terlalu besar */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Tombol otomatis ke bawah */
+    padding: 15px !important;
+    overflow: hidden; /* Biar gak ada sisa garis yang "ngintip" */
+}
+/* --- BIAR KOTAKNYA BISA GERAK & RAPI --- */
+
+.product-card {
+    /* Tambahkan ini biar transisinya halus */
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+    padding: 25px !important; /* Biar teks gak mepet ke pinggir kotak */
+}
+
+/* Efek pas kursor nempel ke kotak */
+.product-card:hover {
+    transform: translateY(-10px); /* Kotaknya naik sedikit */
+    box-shadow: 0 10px 25px rgba(255, 133, 162, 0.4) !important; /* Bayangan pink */
+    border-color: #ff4d7d !important; /* Warna pinggiran kotak jadi lebih pink tua */
+}
+
+/* Biar teks judul produk ada jarak dari foto */
+.product-card p b {
+    display: block;
+    margin-top: 15px;
+    font-size: 1.1em;
+}
+/* --- STYLE UNTUK TOMBOL TAB --- */
+
+.nav-container {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.btn-tab {
+    background-color: #ff85a2; /* Warna pink standar */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    margin: 5px;
+    border-radius: 50px; /* Bikin bulat lonjong */
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: inherit;
+}
+
+/* Warna pas tombol lagi aktif (terpilih) */
+.btn-tab.active {
+    background-color: #ff4d7d !important; /* Pink lebih tua */
+    box-shadow: 0 4px 15px rgba(255, 77, 125, 0.4);
+    transform: scale(1.1);
+}
+
+/* Pas kursor lewat */
+.btn-tab:hover {
+    background-color: #ff4d7d;
+}
+.filter-buttons a {
+    text-decoration: none !important; /* Biar gak ada garis bawah lagi */
+}
+/* --- UPDATE LEVEL PRO --- */
+
+/* Biar kartu produk lebih rapi & ada jarak ke pinggir */
+.product-grid {
+    padding: 20px;
+    gap: 25px !important;
+}
+
+/* Biar foto produk punya lekukan cantik (senada sama kotak) */
+.product-card img {
+    border-radius: 15px;
+    object-fit: contain;
+    background-color: #f9f9f9; /* Background tipis biar foto produk bersih */
+}
+
+
+/* Bikin tombol Shopee lebih mantap */
+.shopee-btn {
+    width: 80%; /* Biar ukurannya konsisten */
+    transition: 0.3s;
+}
+
+.shopee-btn:hover {
+    background-color: #a00000 !important; /* Warna merah lebih gelap pas disentuh */
+    transform: scale(1.05);
+}
+/* PAKSA HILANGIN TULISAN NO RESULTS */
+[id*="no-results"], 
+.no-results, 
+div:contains("No Results") {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+.price-tag {
+    display: block; /* Biar dia punya baris sendiri */
+    color: #ff4d7d;
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content:间-between; /* Biar kontennya kesusun rapi dari atas ke bawah */
+    height: 100%; 
+}
+/* --- WARNA ORANGE SHOPEE --- */
+
+.shopee-btn {
+    background-color: #ee4d2d !important; /* Warna asli Orange Shopee */
+    color: white !important;
+    border: none !important;
+    transition: 0.3s !important;
+    box-shadow: 0 4px 10px rgba(238, 77, 45, 0.3) !important;
+}
+
+.shopee-btn:hover {
+    background-color: #ff5722 !important; /* Warna orange lebih terang pas disentuh */
+    transform: translateY(-3px) !important; /* Efek melayang dikit */
+    box-shadow: 0 6px 15px rgba(254, 111, 28, 0.5) !important;
+}
+/* --- OPTIMASI TOUCH UNTUK HP --- */
+
+@media (max-width: 768px) {
+    /* Efek pas kartu ditekan jari */
+    .product-card:active {
+        transform: scale(0.95); /* Mengecil dikit pas ditekan */
+        transition: 0.1s;
+        background-color: #fff0f3; /* Berubah warna dikit biar ketauan ditekan */
+    }
+
+    /* Efek pas tombol Shopee ditekan jari */
+    .shopee-btn:active {
+        transform: scale(0.9); /* Tombol kerasa mendem ke dalem */
+        filter: brightness(0.9);
+    }
+}
+
+/* Biar transisinya halus di semua perangkat */
+.product-card, .shopee-btn {
+    -webkit-tap-highlight-color: transparent; /* Ilangin kotak biru bawaan HP pas diklik */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+/* --- LABEL BEST SELLER OTOMATIS --- */
+.product-card {
+    position: relative !important; /* Wajib ada biar label nggak lari */
+}
+
+.product-card::before {
+    content: "Best Seller 🔥"; /* Teks labelnya */
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: linear-gradient(45deg, #ff416c, #ff4b2b); /* Warna merah api */
+    color: white;
+    font-size: 0.7rem;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+    z-index: 5;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+/* =========================================
+   PEMBERSIH & NORMALISASI FINAL (Wajib!)
+   ========================================= */
+
+/* 1. Reset dasar biar gak ada jarak liar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Biar padding gak ngerusak ukuran kotak */
+    font-family: 'Poppins', sans-serif; /* Ganti kalau kamu pake font lain */
+}
+
+/* 2. Bersihin dekorasi link & list */
+a {
+    text-decoration: none !important;
+    color: inherit;
+}
+
+li {
+    list-style: none;
+}
+
+/* 3. Normalisasi Gambar biar gak gepeng */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+/* 4. Perbaikan Grid Produk biar rapi di semua layar */
+.product-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+    gap: 20px !important;
+    padding: 20px !important;
+    width: 100% !important;
+    max-width: 1200px;
+    margin: 0 auto !important;
+}
+
+/* 5. Mastiin Kartu Produk gak tumpang tindih */
+.product-card {
+    background: #ffffff !important;
+    border: 1px solid #eee !important;
+    border-radius: 20px !important;
+    overflow: hidden;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    padding: 20px !important;
+    text-align: center !important;
+    height: 100% !important;
+    min-height: 400px !important;
+}
+
+/* 6. Normalisasi Tombol Shopee (Anti Gagal) */
+.shopee-btn {
+    margin-top: auto !important; /* Dorong tombol ke paling bawah kartu */
+    width: 100% !important;
+    padding: 12px !important;
+    background-color: #ee4d2d !important;
+    color: white !important;
+    border-radius: 10px !important;
+    font-weight: bold !important;
+    font-size: 14px !important;
+    cursor: pointer !important;
+    transition: 0.3s !important;
+}
+
+/* 7. Perbaikan tampilan di HP (Biar gak kegedean) */
+@media (max-width: 600px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr) !important; /* Jadi 2 kolom di HP */
+        gap: 10px !important;
+        padding: 10px !important;
+    }
+    
+    .product-card {
+        padding: 10px !important;
+        min-height: 350px !important;
+    }
+    
+    .product-card::before { /* Label Best Seller dikecilin di HP */
+        font-size: 8px !important;
+        padding: 2px 6px !important;
+    }
+}
+/* --- TOMBOL WHATSAPP FLOATING --- */
+.wa-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25d366;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    text-decoration: none;
+    z-index: 9999;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.wa-float img {
+    width: 25px;
+    height: 25px;
+}
+
+.wa-float:hover {
+    background-color: #128c7e;
+    transform: scale(1.1);
+}
+
+/* Sembunyikan teks di HP biar gak menuhin layar, cuma muncul icon aja */
+@media (max-width: 600px) {
+    .wa-float span {
+        display: none;
+    }
+    .wa-float {
+        padding: 15px;
+        border-radius: 50%;
+    }
+}
+
+.search-container {
+    text-align: center;
+    margin: 20px auto;
+    width: 90%;
+    max-width: 500px;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: 2px solid #ffb6c1;
+    outline: none;
+    transition: 0.3s;
+}
+
+#searchInput:focus {
+    border-color: #ff4d7d;
+    box-shadow: 0 0 10px rgba(255, 77, 125, 0.2);
+}
+.dark-mode-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px; /* Jarak dari kanan */
+    z-index: 9999; /* Biar gak ketutup gambar */
+    background: white;
+    border: 2px solid #ffb6c1;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+/* Biar pas dark mode tombolnya ikutan berubah warna */
+body.dark-mode .dark-mode-toggle {
+    background: #333;
+    border-color: #555;
+}
+/* --- SETTINGAN DARK MODE --- */
+
+/* 1. Background utama jadi hitam/gelap */
+body.dark-mode {
+    background-color: #121212 !important;
+    color: #ffffff !important;
+}
+
+/* 2. Kartu produk jadi abu-abu gelap */
+body.dark-mode .product-card {
+    background-color: #1e1e1e !important;
+    border-color: #333333 !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5) !important;
+}
+
+/* 3. Teks nama produk jadi putih */
+body.dark-mode .product-card p, 
+body.dark-mode .product-card b,
+body.dark-mode h2 {
+    color: #ffffff !important;
+}
+
+/* 4. Kotak kategori atau container lainnya */
+body.dark-mode .category-box, 
+body.dark-mode .content-section {
+    background-color: #121212 !important;
+}
+
+/* 5. Header/Judul biar tetep kebaca */
+body.dark-mode header {
+    background-color: #1a1a1a !important;
+    border-bottom: 1px solid #333 !important;
+}
+/* --- STYLE TOMBOL DARK MODE + TEKS --- */
+.dark-mode-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    background: white;
+    border: 2px solid #ffb6c1;
+    padding: 8px;
+    border-radius: 15px; /* Biar agak kotak melengkung, muat buat teks */
+    cursor: pointer;
+    display: flex;
+    flex-direction: column; /* Biar ikon di atas, teks di bawah */
+    align-items: center;
+    min-width: 70px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.dark-mode-toggle span {
+    font-size: 20px;
+}
+
+.dark-mode-toggle small {
+    font-size: 10px;
+    font-weight: bold;
+    color: #ff4d7d;
+    margin-top: 2px;
+}
+
+/* Warna tombol pas Dark Mode aktif */
+body.dark-mode .dark-mode-toggle {
+    background: #333;
+    border-color: #555;
+}
+
+body.dark-mode .dark-mode-toggle small {
+    color: #ffffff;
+}
+/* --- LOADING SCREEN ANIMATION --- */
+#loader-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: white; /* Kalau dark mode nanti bisa disesuaikan */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000; /* Paling atas dari semuanya */
+    transition: opacity 0.5s ease;
+}
+body.dark-mode .list-btn { /* ganti .list-btn dengan nama class tombol kamu */
+    box-shadow: 0 0 15px rgba(255, 77, 125, 0.4);
+}
+
+.loader {
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #ff4d7d; /* Warna pink tema kamu */
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+#loader-wrapper p {
+    color: #ff4d7d;
+    font-weight: bold;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Biar loader ilang pas dark mode kalau aktif dari awal */
+body.dark-mode #loader-wrapper {
+    background-color: #121212;
+}
+/* =========================================
+   CSS KHUSUS SEARCH BAR & PERAPIHAN
+   ========================================= */
+
+/* Wadah luar search bar */
+.search-container {
+    text-align: center;
+    margin: 30px auto;
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+}
+
+/* Kotak Input Pencarian */
+#searchInput {
+    width: 100%;
+    padding: 15px 25px;
+    font-size: 16px;
+    border: 2px solid #ffb6c1; /* Pink lembut */
+    border-radius: 50px; /* Lonjong estetik */
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(255, 182, 193, 0.2);
+}
+
+/* Efek pas kotak search diklik (fokus) */
+#searchInput:focus {
+    border-color: #ff4d7d; /* Pink lebih gelap */
+    box-shadow: 0 4px 20px rgba(255, 77, 125, 0.3);
+    transform: scale(1.02);
+}
+
+/* Placeholder (teks bayangan di dalam kotak) */
+#searchInput::placeholder {
+    color: #ffb6c1;
+    font-style: italic;
+}
+
+/* --- ADAPTASI DARK MODE UNTUK SEARCH BAR --- */
+body.dark-mode #searchInput {
+    background-color: #2d2d2d !important;
+    border-color: #444 !important;
+    color: white !important;
+}
+
+body.dark-mode #searchInput::placeholder {
+    color: #888;
+}
+
+/* Animasi halus pas produk hilang/muncul saat dicari */
+.product-card {
+    transition: transform 0.3s ease, opacity 0.3s ease !important;
+}
+
+/* Jarak tambahan agar search bar tidak nempel ke header */
+header {
+    margin-bottom: 20px;
+}
+/* --- PAKSA SEMUA CONTAINER JADI NYAMBUNG --- */
+
+/* Ini buat ngilangin warna abu-abu yang nempel di tengah */
+div[class*="container"], 
+div[class*="wrapper"], 
+div[class*="section"],
+main {
+    background-color: transparent !important;
+    background: none !important;
+    border: none !important;
+}
+
+/* Khusus buat bagian tombol yang ada di foto kamu */
+.buttons-section, .category-selection, .filter-container {
+    background: transparent !important;
+    margin: 0 !important;
+    padding-top: 20px !important;
+}
+
+/* Pastikan kalau Dark Mode aktif, gak ada sisa warna terang */
+body.dark-mode * {
+    --bg-color: #121212; /* Warna item body kamu */
+}
+
+/* Kalau masih ada area putih/abu, ini bakal maksa jadi item pas dark mode */
+body.dark-mode div {
+    border-color: #333 !important;
+}
+#searchInput {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+}
+
+body.dark-mode #searchInput::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+#backToTop {
+    display: none;
+    position: fixed;
+    bottom: 90px; /* Naikin jadi 90px biar di atas tombol WA */
+    right: 20px;
+    z-index: 999;
+    border: none;
+    outline: none;
+    background-color: #ff4d7d;
+    color: white;
+    cursor: pointer;
+    padding: 12px;
+    border-radius: 50%;
+    font-size: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+#backToTop:hover {
+    background-color: #ff1e56;
+    transform: scale(1.1);
+}
+#backToTop {
+    opacity: 0.7; /* Agak transparan */
+}
+
+#backToTop:hover {
+    opacity: 1; /* Terang pas kursor nempel */
+}
+/* --- VERSI SIMPEL: SCROLL KE KANAN --- */
+
+.product-grid {
+    display: flex !important;
+    overflow-x: auto !important;
+    gap: 15px !important;
+    padding: 15px !important;
+    /* Hilangkan scrollbar supaya bersih tapi tetap bisa digeser */
+    scrollbar-width: none; 
+}
+
+.product-grid::-webkit-scrollbar {
+    display: none; /* Buat Chrome/Safari biar scrollbar gak muncul */
+}
+
+.product-card {
+    flex: 0 0 250px !important; /* Kartu lebarnya pas, gak bakal numpuk ke bawah */
+    background: #fff;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+/* Biar pas di HP gak macet pas geser */
+.product-grid {
+    -webkit-overflow-scrolling: touch;
+}
+/* =========================================
+   PAKET ANIMASI ESTETIK (TEMPLET DI BAWAH)
+   ========================================= */
+
+/* 1. Animasi Kartu Produk Muncul Halus */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.product-card {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* 2. Animasi Judul Header Melayang Pelan */
+header h1, .header-logo {
+    display: inline-block;
+    animation: floatTitle 3s ease-in-out infinite;
+}
+
+@keyframes floatTitle {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+}
+
+/* 3. Animasi Tombol WhatsApp Berdenyut (Pulse) */
+.wa-float {
+    animation: pulseWA 2s infinite;
+}
+
+@keyframes pulseWA {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+    }
+    70% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    }
+}
+
+/* 4. Efek Tambahan: Tombol Shopee Goyang Pas di-Hover */
+.shopee-btn:hover {
+    animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+/* Efek saat tombol ditekan */
+.shopee-btn:active, .list-btn:active, .dark-mode-toggle:active {
+    transform: scale(0.95);
+    transition: 0.1s;
+}
+/* =========================================
+   STYLE FOOTER ESTETIK
+   ========================================= */
+.main-footer {
+    background-color: #fff0f3; /* Pink sangat muda */
+    padding: 50px 20px 30px;
+    text-align: center;
+    margin-top: 50px;
+    border-top: 2px solid #ffb6c1;
+}
+
+.footer-content h3 {
+    color: #ff4d7d;
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 10px;
+}
+
+.footer-content p {
+    color: #666;
+    font-size: 14px;
+}
+
+.footer-links {
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: #ff4d7d;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #ff1e56;
+    text-decoration: underline;
+}
+
+.footer-line {
+    border: 0;
+    height: 1px;
+    background: #ffb6c1;
+    width: 50%;
+    margin: 20px auto;
+}
+
+.copyright {
+    font-size: 12px !important;
+    color: #999 !important;
+}
+
+/* --- ADAPTASI DARK MODE UNTUK FOOTER --- */
+body.dark-mode .main-footer {
+    background-color: #1a1a1a;
+    border-top-color: #333;
+}
+
+body.dark-mode .footer-content h3 {
+    color: #ff4d7d;
+}
+
+body.dark-mode .footer-content p,
+body.dark-mode .copyright {
+    color: #888 !important;
+}
+
+body.dark-mode .footer-line {
+    background: #333;
+}
+/* --- STYLE UNTUK GIF LOADING --- */
+.loader-gif {
+    width: 500px; /* Atur ukuran sesukamu */
+    height: auto;
+    margin-bottom: 20px;
+    /* Optional: efek shadow biar GIF nya glowing */
+    filter: drop-shadow(0 0 10px rgba(255, 182, 193, 0.8));
+}
+
+#loader-wrapper {
+    background: pink; /* Bisa ganti ke warna pink muda #fff0f3 */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+/* =========================================
+   PERBAIKAN KHUSUS LAYAR HP (MOBILE)
+   ========================================= */
+@media screen and (max-width: 600px) {
+    
+    /* 1. Perkecil Ukuran Judul biar gak menumpuk */
+    header h1 {
+        font-size: 28px !important; /* Sesuaikan ukuran judul */
+        line-height: 1.2;
+        padding: 0 10px;
+    }
+
+    header p {
+        font-size: 12px !important;
+    }
+
+    /* 2. Atur Tombol List biar gak dempetan */
+    .buttons-section {
+        display: flex;
+        flex-direction: column; /* Tombol jadi atas-bawah */
+        gap: 10px;
+        align-items: center;
+    }
+
+    .list-btn {
+        width: 80% !important; /* Biar tombolnya lebar ke samping */
+        font-size: 14px !important;
+    }
+
+    /* 3. Atur Search Bar biar proporsional */
+    #searchInput {
+        width: 90% !important;
+        font-size: 14px !important;
+        padding: 10px 15px !important;
+    }
+
+    /* 4. Perkecil Judul Rekomendasi */
+    h1, h2 {
+        font-size: 22px !important;
+    }
+
+    /* 5. Pastikan gambar produk gak kegedean */
+    .product-card img {
+        height: 150px !important;
+        object-fit: contain;
+    }
+}
